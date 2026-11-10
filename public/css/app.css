@@ -1,0 +1,116 @@
+:root {
+    --color-primary: #2F6F6A;
+    --color-secondary: #1F3A4D;
+    --color-accent: #E08A3C;
+    --color-bg: #F6F4EF;
+    --color-surface: #FFFFFF;
+    --color-text: #22303A;
+    --color-danger: #B3261E;
+    --color-success: #2E7D32;
+    --color-warning: #FFD9A8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+
+a { color: var(--color-primary); }
+
+.cabecera {
+    background: var(--color-secondary);
+    color: #FFFFFF;
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.cabecera a { color: #FFFFFF; text-decoration: none; }
+.marca { font-weight: bold; font-size: 18px; }
+.menu { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.sesion { font-size: 14px; }
+.form-salir { margin: 0; }
+
+.contenido { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+
+.pie {
+    text-align: center;
+    padding: 16px;
+    background: var(--color-secondary);
+    color: #FFFFFF;
+    font-size: 14px;
+}
+
+.boton {
+    display: inline-block;
+    background: var(--color-primary);
+    color: #FFFFFF;
+    border: 0;
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.boton-secundario { background: var(--color-secondary); }
+.cabecera .boton-acento, .boton-acento { background: var(--color-accent); color: var(--color-text); }
+
+.formulario {
+    background: var(--color-surface);
+    padding: 20px;
+    border-radius: 6px;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formulario-linea { max-width: none; flex-direction: row; flex-wrap: wrap; align-items: center; }
+.form-linea { margin: 0; display: flex; gap: 6px; }
+
+.formulario input[type=text],
+.formulario input[type=email],
+.formulario input[type=password],
+.formulario input[type=number],
+.formulario input[type=date],
+.formulario input[type=time],
+.formulario select,
+.formulario textarea {
+    padding: 8px;
+    border: 1px solid var(--color-secondary);
+    border-radius: 4px;
+    font-size: 14px;
+    color: var(--color-text);
+    background: #FFFFFF;
+}
+
+.check { display: flex; gap: 8px; align-items: center; }
+
+.aviso { padding: 12px 16px; border-radius: 4px; margin-bottom: 16px; }
+.aviso-ok { background: var(--color-success); color: #FFFFFF; }
+.aviso-error { background: var(--color-danger); color: #FFFFFF; }
+
+.tabla { width: 100%; border-collapse: collapse; background: var(--color-surface); }
+.tabla th { background: var(--color-primary); color: #FFFFFF; text-align: left; padding: 10px; }
+.tabla td { padding: 10px; border-bottom: 1px solid var(--color-bg); }
+
+.tarjetas { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0; }
+
+.tarjeta {
+    background: var(--color-surface);
+    border-top: 4px solid var(--color-accent);
+    padding: 16px;
+    min-width: 180px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tarjeta-valor { font-size: 28px; font-weight: bold; color: var(--color-primary); }
