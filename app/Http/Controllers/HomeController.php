@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Mascota;
 use App\Models\User;
 
 class HomeController extends Controller
@@ -37,9 +38,9 @@ class HomeController extends Controller
 
         return view('usuario.dashboard', [
             'resumen' => [
-                'Mascotas disponibles' => 4,
-                'Mis solicitudes' => 2,
-                'Visitas programadas' => 1,
+                'Mascotas disponibles' => Mascota::disponibles()->count(),
+                'Mis solicitudes' => auth()->user()->solicitudes()->count(),
+                'Solicitudes pendientes' => auth()->user()->solicitudes()->where('estado', 'Pendiente')->count(),
             ],
         ]);
     }

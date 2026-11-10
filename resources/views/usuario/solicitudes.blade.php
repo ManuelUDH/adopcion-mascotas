@@ -11,18 +11,18 @@
                 <th>N°</th>
                 <th>Mascota</th>
                 <th>Fecha</th>
+                <th>Vivienda</th>
                 <th>Estado</th>
-                <th>Visita</th>
             </tr>
         </thead>
         <tbody>
             @forelse ($solicitudes as $solicitud)
                 <tr>
-                    <td>{{ $solicitud['id'] }}</td>
-                    <td>{{ $solicitud['mascota'] }}</td>
-                    <td>{{ $solicitud['fecha'] }}</td>
-                    <td>{{ $solicitud['estado'] }}</td>
-                    <td>{{ $solicitud['visita'] }}</td>
+                    <td>{{ $solicitud->id }}</td>
+                    <td>{{ $solicitud->mascota->nombre }}</td>
+                    <td>{{ $solicitud->created_at->format('d/m/Y H:i') }}</td>
+                    <td>{{ $solicitud->vivienda }}</td>
+                    <td>{{ $solicitud->estado }}</td>
                 </tr>
             @empty
                 <tr>
