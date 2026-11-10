@@ -14,8 +14,8 @@
         <select id="mascota" name="mascota" required>
             <option value="">Selecciona</option>
             @foreach ($mascotas as $mascota)
-                <option value="{{ $mascota['id'] }}" @selected((string) old('mascota', $seleccionada) === (string) $mascota['id'])>
-                    {{ $mascota['nombre'] }} - {{ $mascota['especie'] }} ({{ $mascota['raza'] }})
+                <option value="{{ $mascota->id }}" @selected((string) old('mascota', $seleccionada) === (string) $mascota->id)>
+                    {{ $mascota->nombre }} - {{ $mascota->especie }} ({{ $mascota->raza }})
                 </option>
             @endforeach
         </select>
