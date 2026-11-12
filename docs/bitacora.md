@@ -1,12 +1,12 @@
 # Bitácora
 
-| Fecha | Actividad | Responsable | Dificultades y solución |
-|-------|-----------|-------------|-------------------------|
-| | Definición del proyecto, requisitos y diagramas UML | Manuel | |
-| | Creación del proyecto Laravel con Composer y configuración de MySQL en Laragon | Manuel | |
-| | Subida del repositorio privado a GitHub | Manuel | El push fallaba con "Repository not found" porque `gh` tenía iniciada otra cuenta. Se cerró sesión con `gh auth logout` y se inició con la cuenta correcta con `gh auth login`. |
-| | Autenticación (registro, login, logout) | | |
-| | Roles, migración, seeder y middleware por rol | | |
-| | Vistas por tipo de usuario (formularios y tablas) | | |
-| | Branding (paleta de colores) | | |
-| | Capturas de evidencia | | |
+| Fecha | Actividad | Responsable | Tiempo | Dificultades y solución |
+|-------|-----------|-------------|--------|-------------------------|
+| | Definición del proyecto, requisitos y diagramas UML | Manuel | | |
+| | Creación del proyecto Laravel con Composer y configuración de MySQL en Laragon | Manuel | | |
+| | Subida del repositorio privado a GitHub | Manuel | | El push fallaba con "Repository not found" porque gh tenía iniciada otra cuenta. Se cerró sesión con gh auth logout y se inició con la cuenta correcta con gh auth login. |
+| 10/11/2026 | Hito 1: autenticación, roles, middleware, vistas por rol y branding | Manuel | | |
+| 10/11/2026 | Hito 2: migraciones, modelos y seeders de mascotas y solicitudes | Manuel | | Laravel estaba guardando en SQLite y no en MySQL. Se cambió DB_CONNECTION a mysql en el .env y se ejecutó migrate:fresh --seed. |
+| 10/11/2026 | Hito 2: listado con filtros, formulario de solicitud y Mis solicitudes conectados a la base de datos | Manuel | | |
+| 10/11/2026 | Hito 2: capturas de evidencia e informe | Manuel | | Las capturas se guardaron con doble extensión (.png.png) porque Windows oculta la extensión. Se eliminaron los duplicados. |
+| 12/11/2026 | Hito 2: documentos de avance, pruebas y bitácora | Manuel | | |
