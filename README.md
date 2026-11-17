@@ -17,6 +17,7 @@ Configurar la base de datos en `.env` (MySQL, base `adopcion_mascotas`) y ejecut
 
 ```
 php artisan migrate:fresh --seed
+php artisan storage:link
 php artisan serve
 ```
 
@@ -36,3 +37,4 @@ Un visitante sin sesión solo ve la página de bienvenida, el login y el registr
 - Branding (paleta de colores): `docs/branding.md`
 - Bitácora: `docs/bitacora.md`
 - Capturas de evidencia: `docs/evidencias/`
+- Hito 3: `docs/hito3/`
