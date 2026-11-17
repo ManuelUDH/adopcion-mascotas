@@ -10,3 +10,6 @@
 | 10/11/2026 | Hito 2: listado con filtros, formulario de solicitud y Mis solicitudes conectados a la base de datos | Manuel | | |
 | 10/11/2026 | Hito 2: capturas de evidencia e informe | Manuel | | Las capturas se guardaron con doble extensión (.png.png) porque Windows oculta la extensión. Se eliminaron los duplicados. |
 | 12/11/2026 | Hito 2: documentos de avance, pruebas y bitácora | Manuel | | |
+| 17/11/2026 | Hito 3: módulo de refugio con base de datos (publicar mascota con foto, listado y dashboard) | Manuel | | Composer pedía PHP 8.4 y el equipo tenía PHP 8.3. Se ejecutó composer update solo en local para probar, sin subir el composer.lock. |
+| 17/11/2026 | Hito 3: módulo de administrador con base de datos (aprobar o rechazar solicitudes y dashboard) | Manuel | | Al correr las pruebas salía "No application encryption key". El .env no tenía APP_KEY; se generó con php artisan key:generate. |
+| 17/11/2026 | Hito 3: capturas, tabla de avance, plan e informe | Manuel | | |
