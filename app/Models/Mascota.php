@@ -16,6 +16,8 @@ class Mascota extends Model
         'raza',
         'edad_anios',
         'descripcion',
+        'requisitos',
+        'foto',
         'refugio',
         'estado',
     ];
@@ -35,6 +37,11 @@ class Mascota extends Model
     public function scopeDisponibles(Builder $query): Builder
     {
         return $query->where('estado', 'Disponible');
+    }
+
+    public function scopeDelRefugio(Builder $query, string $refugio): Builder
+    {
+        return $query->where('refugio', $refugio);
     }
 
     public function scopeFiltrar(Builder $query, array $filtros): Builder
