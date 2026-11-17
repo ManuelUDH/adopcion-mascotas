@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
@@ -46,6 +47,22 @@ class Solicitud extends Model
             Mascota::whereKey($datos['mascota'])->update(['estado' => 'En proceso']);
 
             return $solicitud;
+        });
+    }
+
+    public function scopePendientes(Builder $query): Builder
+    {
+        return $query->where('estado', 'Pendiente');
+    }
+
+    public function resolver(string $decision): void
+    {
+        DB::transaction(function () use ($decision) {
+            $aprobada = $decision === 'aprobar';
+
+            $this->update(['estado' => $aprobada ? 'Aprobada' : 'Rechazada']);
+
+            $this->mascota->update(['estado' => $aprobada ? 'Adoptada' : 'Disponible']);
         });
     }
 }
