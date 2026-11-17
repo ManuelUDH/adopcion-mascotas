@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Mascota;
+use App\Models\Solicitud;
 use App\Models\User;
 
 class HomeController extends Controller
@@ -27,11 +28,13 @@ class HomeController extends Controller
         }
 
         if ($rol === User::ROL_REFUGIO) {
+            $refugio = auth()->user()->name;
+
             return view('refugio.dashboard', [
                 'resumen' => [
-                    'Mascotas publicadas' => 5,
-                    'Solicitudes recibidas' => 3,
-                    'Adopciones concretadas' => 4,
+                    'Mascotas publicadas' => Mascota::delRefugio($refugio)->count(),
+                    'Solicitudes recibidas' => Solicitud::whereHas('mascota', fn ($q) => $q->delRefugio($refugio))->count(),
+                    'Adopciones concretadas' => Mascota::delRefugio($refugio)->where('estado', 'Adoptada')->count(),
                 ],
             ]);
         }
