@@ -20,9 +20,9 @@ class HomeController extends Controller
         if ($rol === User::ROL_ADMINISTRADOR) {
             return view('admin.dashboard', [
                 'resumen' => [
-                    'Solicitudes pendientes' => 3,
-                    'Visitas programadas' => 2,
-                    'Adopciones del mes' => 4,
+                    'Solicitudes pendientes' => Solicitud::pendientes()->count(),
+                    'Mascotas disponibles' => Mascota::disponibles()->count(),
+                    'Adopciones del mes' => Solicitud::where('estado', 'Aprobada')->whereMonth('updated_at', now()->month)->whereYear('updated_at', now()->year)->count(),
                 ],
             ]);
         }
