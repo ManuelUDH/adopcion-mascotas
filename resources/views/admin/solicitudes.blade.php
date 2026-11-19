@@ -21,14 +21,14 @@
         <tbody>
             @forelse ($solicitudes as $solicitud)
                 <tr>
-                    <td>{{ $solicitud['id'] }}</td>
-                    <td>{{ $solicitud['solicitante'] }}</td>
-                    <td>{{ $solicitud['mascota'] }}</td>
-                    <td>{{ $solicitud['fecha'] }}</td>
-                    <td>{{ $solicitud['estado'] }}</td>
+                    <td>{{ $solicitud->id }}</td>
+                    <td>{{ $solicitud->user->name }}</td>
+                    <td>{{ $solicitud->mascota->nombre }}</td>
+                    <td>{{ $solicitud->created_at->format('Y-m-d') }}</td>
+                    <td>{{ $solicitud->estado }}</td>
                     <td>
-                        @if ($solicitud['estado'] === 'Pendiente')
-                            <form method="POST" action="{{ route('admin.solicitudes.resolver', $solicitud['id']) }}" class="form-linea">
+                        @if ($solicitud->estado === 'Pendiente')
+                            <form method="POST" action="{{ route('admin.solicitudes.resolver', $solicitud->id) }}" class="form-linea">
                                 @csrf
                                 <button type="submit" name="decision" value="aprobar" class="boton">Aprobar</button>
                                 <button type="submit" name="decision" value="rechazar" class="boton boton-acento">Rechazar</button>

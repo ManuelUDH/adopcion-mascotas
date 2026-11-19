@@ -22,13 +22,13 @@
         <tbody>
             @forelse ($visitas as $visita)
                 <tr>
-                    <td>{{ $visita['id'] }}</td>
-                    <td>{{ $visita['solicitud'] }}</td>
-                    <td>{{ $visita['solicitante'] }}</td>
-                    <td>{{ $visita['mascota'] }}</td>
-                    <td>{{ $visita['fecha'] }}</td>
-                    <td>{{ $visita['hora'] }}</td>
-                    <td>{{ $visita['tipo'] }}</td>
+                    <td>{{ $visita->id }}</td>
+                    <td>#{{ $visita->solicitud_id }}</td>
+                    <td>{{ $visita->solicitud->user->name }}</td>
+                    <td>{{ $visita->solicitud->mascota->nombre }}</td>
+                    <td>{{ $visita->fecha }}</td>
+                    <td>{{ $visita->hora }}</td>
+                    <td>{{ ucfirst($visita->tipo) }}</td>
                 </tr>
             @empty
                 <tr>

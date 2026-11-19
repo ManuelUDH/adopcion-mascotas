@@ -14,8 +14,8 @@
         <select id="solicitud" name="solicitud" required>
             <option value="">Selecciona</option>
             @foreach ($solicitudes as $solicitud)
-                <option value="{{ $solicitud['id'] }}" @selected((string) old('solicitud') === (string) $solicitud['id'])>
-                    #{{ $solicitud['id'] }} - {{ $solicitud['solicitante'] }} / {{ $solicitud['mascota'] }}
+                <option value="{{ $solicitud->id }}" @selected((string) old('solicitud') === (string) $solicitud->id)>
+                    #{{ $solicitud->id }} - {{ $solicitud->user->name }} / {{ $solicitud->mascota->nombre }}
                 </option>
             @endforeach
         </select>
