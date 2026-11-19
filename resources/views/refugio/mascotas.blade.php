@@ -21,12 +21,12 @@
         <tbody>
             @forelse ($mascotas as $mascota)
                 <tr>
-                    <td>{{ $mascota['nombre'] }}</td>
-                    <td>{{ $mascota['especie'] }}</td>
-                    <td>{{ $mascota['raza'] }}</td>
-                    <td>{{ $mascota['edad'] }}</td>
-                    <td>{{ $mascota['estado'] }}</td>
-                    <td>{{ $mascota['solicitudes'] }}</td>
+                    <td>{{ $mascota->nombre }}</td>
+                    <td>{{ $mascota->especie }}</td>
+                    <td>{{ $mascota->raza }}</td>
+                    <td>{{ $mascota->edad_texto }}</td>
+                    <td>{{ $mascota->estado }}</td>
+                    <td>{{ $mascota->solicitudes_count }}</td>
                 </tr>
             @empty
                 <tr>
