@@ -30,6 +30,11 @@ class Solicitud extends Model
         return $this->belongsTo(Mascota::class);
     }
 
+    public function visitas(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(\App\Models\Visita::class);
+    }
+
     public static function registrar(User $user, array $datos): self
     {
         return DB::transaction(function () use ($user, $datos) {

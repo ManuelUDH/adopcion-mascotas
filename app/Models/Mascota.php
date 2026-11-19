@@ -16,6 +16,8 @@ class Mascota extends Model
         'raza',
         'edad_anios',
         'descripcion',
+        'requisitos',
+        'foto',
         'refugio',
         'estado',
     ];
