@@ -3,35 +3,43 @@
 namespace App\Http\Controllers;
 
 use App\Models\Mascota;
+use App\Models\Solicitud;
 use App\Models\User;
+use App\Models\Visita;
 
 class HomeController extends Controller
 {
     public function welcome()
     {
-        return view('welcome');
+        $mascotas = Mascota::latest()->paginate(6);
+
+        return view('welcome', ['mascotas' => $mascotas]);
     }
 
     public function dashboard()
     {
-        $rol = auth()->user()->role;
+        $user = auth()->user();
+        $rol = $user->role;
 
         if ($rol === User::ROL_ADMINISTRADOR) {
             return view('admin.dashboard', [
                 'resumen' => [
-                    'Solicitudes pendientes' => 3,
-                    'Visitas programadas' => 2,
-                    'Adopciones del mes' => 4,
+                    'Solicitudes pendientes' => Solicitud::where('estado', 'Pendiente')->count(),
+                    'Visitas programadas' => Visita::count(),
+                    'Adopciones aprobadas' => Solicitud::where('estado', 'Aprobada')->count(),
                 ],
             ]);
         }
 
         if ($rol === User::ROL_REFUGIO) {
+            $misMascotas = Mascota::where('refugio', $user->name);
+            $mascotaIds = (clone $misMascotas)->pluck('id');
+
             return view('refugio.dashboard', [
                 'resumen' => [
-                    'Mascotas publicadas' => 5,
-                    'Solicitudes recibidas' => 3,
-                    'Adopciones concretadas' => 4,
+                    'Mascotas publicadas' => (clone $misMascotas)->count(),
+                    'Solicitudes recibidas' => Solicitud::whereIn('mascota_id', $mascotaIds)->count(),
+                    'Mascotas en proceso' => (clone $misMascotas)->where('estado', 'En proceso')->count(),
                 ],
             ]);
         }
@@ -39,8 +47,8 @@ class HomeController extends Controller
         return view('usuario.dashboard', [
             'resumen' => [
                 'Mascotas disponibles' => Mascota::disponibles()->count(),
-                'Mis solicitudes' => auth()->user()->solicitudes()->count(),
-                'Solicitudes pendientes' => auth()->user()->solicitudes()->where('estado', 'Pendiente')->count(),
+                'Mis solicitudes' => $user->solicitudes()->count(),
+                'Solicitudes pendientes' => $user->solicitudes()->where('estado', 'Pendiente')->count(),
             ],
         ]);
     }

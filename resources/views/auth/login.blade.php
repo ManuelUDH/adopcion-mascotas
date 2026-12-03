@@ -3,25 +3,34 @@
 @section('titulo', 'Iniciar sesión')
 
 @section('contenido')
-    <h1>Iniciar sesión</h1>
+    <div class="auth-contenedor">
+        <section class="auth-tarjeta">
+            <h1 class="auth-titulo">Iniciar sesión</h1>
+            <p class="auth-subtitulo">Accede con tu cuenta de adoptante, refugio o administrador.</p>
 
-    @include('partials.errores')
+            @include('partials.errores')
 
-    <form method="POST" action="{{ route('login') }}" class="formulario">
-        @csrf
+            <form method="POST" action="{{ route('login') }}" class="formulario">
+                @csrf
 
-        <label for="email">Correo</label>
-        <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus>
+                <div class="auth-campo">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="ejemplo@adopcion.test" required autofocus>
+                </div>
 
-        <label for="password">Contraseña</label>
-        <input type="password" id="password" name="password" required>
+                <div class="auth-campo">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
 
-        <label class="check">
-            <input type="checkbox" name="remember" value="1"> Recordarme
-        </label>
+                <label class="check">
+                    <input type="checkbox" name="remember" value="1"> Recordarme
+                </label>
 
-        <button type="submit" class="boton">Entrar</button>
-    </form>
+                <button type="submit" class="boton auth-boton">Entrar</button>
+            </form>
 
-    <p>¿No tienes cuenta? <a href="{{ route('register') }}">Regístrate</a></p>
+            <p class="auth-pie">¿No tienes cuenta? <a href="{{ route('register') }}">Regístrate aquí</a></p>
+        </section>
+    </div>
 @endsection

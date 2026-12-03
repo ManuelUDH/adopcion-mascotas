@@ -29,6 +29,15 @@ Route::middleware('auth')->group(function () {
             Route::get('/mascotas', [RefugioController::class, 'mascotas'])->name('mascotas');
             Route::get('/mascotas/crear', [RefugioController::class, 'crear'])->name('mascotas.crear');
             Route::post('/mascotas', [RefugioController::class, 'guardar'])->name('mascotas.guardar');
+            Route::get('/mascotas/{id}/editar', [RefugioController::class, 'editar'])
+                ->whereNumber('id')
+                ->name('mascotas.editar');
+            Route::put('/mascotas/{id}', [RefugioController::class, 'actualizar'])
+                ->whereNumber('id')
+                ->name('mascotas.actualizar');
+            Route::delete('/mascotas/{id}', [RefugioController::class, 'eliminar'])
+                ->whereNumber('id')
+                ->name('mascotas.eliminar');
         });
 
     Route::middleware(RoleMiddleware::class.':administrador')
